@@ -3,7 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '1.2.0'
+version = '1.3.0'
 group = 'dev.blemm.essentials'
 base { archivesName = 'BlemmEssentials-Forge' }
 
@@ -28,8 +28,8 @@ repositories {
 }
 
 dependencies {
-    // Resolve the newest published Forge build for Minecraft 26.3.
-    implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.0.0')
+    // Resolve the newest published Forge build for Minecraft 26.4.
+    implementation minecraft.dependency('net.minecraftforge:forge:26.4-+')
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
 }
 
