@@ -99,8 +99,8 @@ jobs:
           plugin = Path("paper/src/main/resources/plugin.yml").read_text()
           paper_main = Path("paper/src/main/java/dev/blemm/essentials/BlemmEssentials.java").read_text()
           paper_commands = Path("paper/src/main/java/dev/blemm/essentials/Commands.java").read_text()
-          declared = set(re.findall(r"(?m)^  ([a-z0-9-]+):\\s*$", plugin.split("permissions:", 1)[0].split("commands:", 1)[1]))
-          registered_block = re.search(r"COMMANDS = List.of\\((.*?)\\);", paper_main, re.S).group(1)
+          declared = set(re.findall(r"(?m)^  ([a-z0-9-]+):\s*$", plugin.split("permissions:", 1)[0].split("commands:", 1)[1]))
+          registered_block = re.search(r"COMMANDS = List.of\((.*?)\);", paper_main, re.S).group(1)
           registered = set(re.findall(r'"([^"]+)"', registered_block))
           handled = set(re.findall(r'case "([^"]+)"', paper_commands))
           if declared - registered:
@@ -109,7 +109,7 @@ jobs:
               raise SystemExit(f"Paper commands missing handler cases: {sorted(declared - handled)}")
 
           shared = Path("fabric/src/main/java/dev/blemm/essentials/locations/LocationCommands.java").read_text()
-          shared_roots = set(re.findall(r'dispatcher\\.register\\(Commands\\.literal\\("([^"]+)"\\)', shared))
+          shared_roots = set(re.findall(r'dispatcher\.register\(Commands\.literal\("([^"]+)"\)', shared))
           expected_shared = {"sethome", "home", "delhome", "setwarp", "warp", "delwarp", "friend", "homefriends", "homevisit", "rtp", "tpa", "tpahere", "tpaccept", "tpdeny"}
           if not expected_shared <= shared_roots:
               raise SystemExit(f"Shared mod commands missing: {sorted(expected_shared - shared_roots)}")
@@ -122,7 +122,7 @@ jobs:
               text = Path(source).read_text()
               if "LocationCommands.register(dispatcher)" not in text:
                   raise SystemExit(f"{platform} is missing shared location/friend command registration")
-              roots = set(re.findall(r'(?:Commands\\.)?literal\\("([^"]+)"\\)', text))
+              roots = set(re.findall(r'(?:Commands\.)?literal\("([^"]+)"\)', text))
               required = {"balance", "money", "pay", "shopprice", "shopprices", "shop", "sell", "rank", "ah", "help-"}
               if not required <= roots:
                   raise SystemExit(f"{platform} command roots missing: {sorted(required - roots)}")
