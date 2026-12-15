@@ -1,6 +1,6 @@
 # BlemmEssentials
 
-BlemmEssentials targets Minecraft 26.3 and Java 25. Paper/Purpur remains the reference implementation; Fabric, Forge, and NeoForge use native server mods because the Paper plugin JAR cannot run on mod loaders.
+BlemmEssentials targets Minecraft 26.4 and Java 25. Paper/Purpur remains the reference implementation; Fabric, Forge, and NeoForge use native server mods because the Paper plugin JAR cannot run on mod loaders.
 
 ## Platform status
 

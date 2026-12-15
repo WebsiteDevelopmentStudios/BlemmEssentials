@@ -1,7 +1,7 @@
 name: BlemmEssentials
 main: dev.blemm.essentials.BlemmEssentials
 version: ${project.version}
-api-version: '26.1'
+api-version: '26.4'
 author: Blemm
 description: Economy, teleports, homes, warps, ranks, shop, auctions, Discord and Bedrock support.
 softdepend:
