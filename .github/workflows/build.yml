@@ -54,7 +54,7 @@ jobs:
       - name: Install JDK 21 for the ForgeGradle runtime
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
-      - name: Install JDK 25 for Minecraft 26.3 compilation
+      - name: Install JDK 25 for Minecraft 26.4 compilation
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
