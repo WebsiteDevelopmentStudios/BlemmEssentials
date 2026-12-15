@@ -28,9 +28,9 @@ repositories {
 }
 
 dependencies {
-    // Resolve the newest published Forge build for Minecraft 26.4.
-    implementation minecraft.dependency('net.minecraftforge:forge:26.4-+')
-    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+    // Forge 67.0.0 is the published Minecraft 26.4 build.
+    implementation minecraft.dependency('net.minecraftforge:forge:26.4-67.0.0')
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.1'
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
