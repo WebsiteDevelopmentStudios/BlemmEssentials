@@ -27,7 +27,7 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.7.1'
+          gradle-version: '9.8.0'
       - name: Build Fabric mod
         run: gradle -p fabric build
       - uses: actions/upload-artifact@v4
@@ -41,7 +41,7 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.7.1'
+          gradle-version: '9.8.0'
       - name: Build NeoForge mod
         run: gradle -p neoforge build
       - uses: actions/upload-artifact@v4
@@ -59,7 +59,7 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.7.1'
+          gradle-version: '9.8.0'
       - name: Build Forge mod
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"
