@@ -12,13 +12,13 @@ description='''BlemmEssentials economy commands for Forge dedicated servers.'''
 [[dependencies.blemmessentials]]
 modId="forge"
 mandatory=true
-versionRange="[66,)"
+versionRange="[67,)"
 ordering="NONE"
 side="SERVER"
 
 [[dependencies.blemmessentials]]
 modId="minecraft"
 mandatory=true
-versionRange="[26.3,26.4)"
+versionRange="[26.4,)"
 ordering="NONE"
 side="SERVER"

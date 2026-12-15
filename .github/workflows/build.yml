@@ -27,7 +27,7 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.7.1'
+          gradle-version: '9.9.2'
       - name: Build Fabric mod
         run: gradle -p fabric build
       - uses: actions/upload-artifact@v4
@@ -41,7 +41,7 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.7.1'
+          gradle-version: '9.8.1'
       - name: Build NeoForge mod
         run: gradle -p neoforge build
       - uses: actions/upload-artifact@v4
@@ -54,7 +54,7 @@ jobs:
       - name: Install JDK 21 for the ForgeGradle runtime
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
-      - name: Install JDK 25 for Minecraft 26.3 compilation
+      - name: Install JDK 25 for Minecraft 26.4 compilation
         uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
@@ -85,3 +85,48 @@ jobs:
           cd bundle && zip -r ../BlemmEssentials-all-platforms.zip .
       - uses: actions/upload-artifact@v4
         with: { name: BlemmEssentials-all-platforms, path: BlemmEssentials-all-platforms.zip }
+
+  command-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify command declarations and registrations
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          plugin = Path("paper/src/main/resources/plugin.yml").read_text()
+          paper_main = Path("paper/src/main/java/dev/blemm/essentials/BlemmEssentials.java").read_text()
+          paper_commands = Path("paper/src/main/java/dev/blemm/essentials/Commands.java").read_text()
+          declared = set(re.findall(r"(?m)^  ([a-z0-9-]+):\s*$", plugin.split("permissions:", 1)[0].split("commands:", 1)[1]))
+          registered_block = re.search(r"COMMANDS = List.of\((.*?)\);", paper_main, re.S).group(1)
+          registered = set(re.findall(r'"([^"]+)"', registered_block))
+          handled = set(re.findall(r'case "([^"]+)"', paper_commands))
+          if declared - registered:
+              raise SystemExit(f"Paper commands missing executor registration: {sorted(declared - registered)}")
+          if declared - handled:
+              raise SystemExit(f"Paper commands missing handler cases: {sorted(declared - handled)}")
+
+          shared = Path("fabric/src/main/java/dev/blemm/essentials/locations/LocationCommands.java").read_text()
+          shared_roots = set(re.findall(r'dispatcher\.register\(Commands\.literal\("([^"]+)"\)', shared))
+          expected_shared = {"sethome", "home", "delhome", "setwarp", "warp", "delwarp", "friend", "homefriends", "homevisit", "rtp", "tpa", "tpahere", "tpaccept", "tpdeny"}
+          if not expected_shared <= shared_roots:
+              raise SystemExit(f"Shared mod commands missing: {sorted(expected_shared - shared_roots)}")
+
+          for platform, source in {
+              "Fabric": "fabric/src/main/java/dev/blemm/essentials/fabric/BlemmEssentialsFabric.java",
+              "Forge": "forge/src/main/java/dev/blemm/essentials/forge/BlemmEssentialsForge.java",
+              "NeoForge": "neoforge/src/main/java/dev/blemm/essentials/neoforge/BlemmEssentialsNeoForge.java",
+          }.items():
+              text = Path(source).read_text()
+              if "LocationCommands.register(dispatcher)" not in text:
+                  raise SystemExit(f"{platform} is missing shared location/friend command registration")
+              roots = set(re.findall(r'(?:Commands\.)?literal\("([^"]+)"\)', text))
+              required = {"balance", "money", "pay", "shopprice", "shopprices", "shop", "sell", "rank", "ah", "help-"}
+              if not required <= roots:
+                  raise SystemExit(f"{platform} command roots missing: {sorted(required - roots)}")
+
+          print(f"Paper: {len(declared)} declared commands are registered and handled.")
+          print(f"Fabric, Forge, NeoForge: shared location/friend commands and core roots are registered.")
+          PY

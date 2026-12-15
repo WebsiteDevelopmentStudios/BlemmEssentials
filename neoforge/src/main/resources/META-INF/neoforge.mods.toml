@@ -10,7 +10,7 @@ description='''BlemmEssentials economy commands for NeoForge dedicated servers.'
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[${neo_version},)"
+versionRange="[26.4,)"
 ordering="NONE"
 side="SERVER"
 
